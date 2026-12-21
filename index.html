@@ -91,6 +91,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up { animation: fadeUp 0.28s ease-out both; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-track { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
 
     /* Espace Administrateur : thème bleu (remplace le vert) */
     :is(#view-admin, #view-owner, #adminPinModal) .text-\[\#1E7E14\] { color: #2563EB !important; }
@@ -181,6 +187,31 @@
 
     <!-- HOME VIEW -->
     <section id="view-home" class="view-section">
+      <!-- Scrolling Credits Banner -->
+      <div class="bg-[#0D0D0F] text-white overflow-hidden border-b border-[#6EDB44]/30 py-2 select-none">
+        <div class="marquee-track">
+          <div class="flex items-center gap-8 pr-8 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap">
+            <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6EDB44]"></i> Créateurs du site</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>Yoan Nathan</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>693 96 73 25</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>Apple For You · Douala</span>
+            <span class="text-[#6EDB44]">✦</span>
+          </div>
+          <div class="flex items-center gap-8 pr-8 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap" aria-hidden="true">
+            <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#6EDB44]"></i> Créateurs du site</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>Yoan Nathan</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>693 96 73 25</span>
+            <span class="text-[#6EDB44]">✦</span>
+            <span>Apple For You · Douala</span>
+            <span class="text-[#6EDB44]">✦</span>
+          </div>
+        </div>
+      </div>
       <!-- Dynamic Admin Promo Banner (auto-hides when timer ends) -->
       <div id="homePromoBanner" class="hidden bg-gradient-to-r from-[#0D0D0F] via-[#182B16] to-[#0D0D0F] text-white border-b border-[#6EDB44]/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
